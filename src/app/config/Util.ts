@@ -598,6 +598,8 @@ export class Util {
   }
 
   toggleMenu() {
-    $('#toggleMenuMobile').click();
+    if ($('html').hasClass('nav-open')) {
+      $('#toggleMenuMobile').click();
+    }
   }
 }

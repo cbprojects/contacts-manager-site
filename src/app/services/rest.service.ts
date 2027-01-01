@@ -35,6 +35,13 @@ export class RestService {
     return this.http.post(url, data);
   }
 
+  postIdempotentREST(url: string, data: any) {
+    const key = crypto.randomUUID();
+    return this.http.post(url, data, {
+      headers: new HttpHeaders().set('Idempotency-Key', key)
+    });
+  }
+
   putREST(url: string, data: any) {
     return this.http.put(url, data);
   }

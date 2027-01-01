@@ -14,7 +14,7 @@ import { ResponseEMailDTOModel } from 'src/app/model/dto/response-email-dto';
 import { EmpresaModel } from 'src/app/model/empresa-model';
 import { SesionService } from 'src/app/services/sesionService/sesion.service';
 import { RestService } from '../../../services/rest.service';
-import { firstValueFrom } from 'rxjs';
+import { catchError, firstValueFrom, from, map, mergeMap, of, toArray } from 'rxjs';
 
 declare let $: any;
 
@@ -312,13 +312,18 @@ export class QContactoComponent implements OnInit {
             contacto.industria = contacto.industria.value;
           });
         }
-        this.restService.postREST(this.const.urlEnviarEmailContacto, this.mailDTO)
+        this.restService.postIdempotentREST(this.const.urlEnviarEmailContacto, this.mailDTO)
           .subscribe(resp => {
             let respuesta: ResponseEMailDTOModel = JSON.parse(JSON.stringify(resp));
             if (respuesta !== null) {
               // Mostrar mensaje de envios de correos exitoso o no
               this.messageService.clear();
               this.messageService.add({ severity: respuesta.exitoso ? this.const.severity[1] : this.const.severity[3], summary: respuesta.exitoso ? this.msg.lbl_summary_succes : this.msg.lbl_summary_danger, detail: respuesta.mensaje, sticky: true });
+              if (respuesta.exitoso === true && respuesta.campaignId && respuesta.status) {
+                this.registrarSeguimientosCorreo(listaContactos, respuesta.campaignId, respuesta.status, Array.isArray(respuesta.notifications) ? respuesta.notifications : []);
+              } else if (respuesta.exitoso === true) {
+                this.messageService.add({ severity: 'warn', summary: 'Seguimiento no registrado', detail: 'La respuesta no incluye el identificador o estado de la campaña. No se crearon seguimientos.', sticky: true });
+              }
             }
           },
             error => {
@@ -339,6 +344,35 @@ export class QContactoComponent implements OnInit {
     } catch (e) {
       console.log(e);
     }
+  }
+
+  private registrarSeguimientosCorreo(contactos: ContactoModel[], campaignId: string, status: string, notifications: NonNullable<ResponseEMailDTOModel['notifications']>): void {
+    from(contactos).pipe(
+      mergeMap((contacto, index) => {
+        if (!contacto.idContacto || contacto.idContacto <= 0) {
+          return of(false);
+        }
+        const seguimiento = this.objectModelInitializer.getDataSeguimientoModel();
+        seguimiento.contactoTB = contacto;
+        seguimiento.fechaSeguimiento = new Date().toISOString();
+        seguimiento.nivel = 1;
+        const notificacion = notifications.find(item => item.index === index &&
+          typeof item.recipient === 'string' && typeof contacto.correoContacto === 'string' &&
+          item.recipient.trim().toLowerCase() === contacto.correoContacto.trim().toLowerCase());
+        const idNotificacion = notificacion && notificacion.notificationId ? ` Notificación: ${notificacion.notificationId}.` : '';
+        seguimiento.descripcion = `Campaña de correo aceptada. Estado: ${status}. Campaña: ${campaignId}.${idNotificacion} Entrega no confirmada.`;
+        return this.restService.postREST(this.const.urlCrearSeguimiento, seguimiento).pipe(
+          map(resultado => !!resultado),
+          catchError(() => of(false))
+        );
+      }, 5),
+      toArray()
+    ).subscribe(resultados => {
+      const fallidos = resultados.filter(resultado => !resultado).length;
+      if (fallidos) {
+        this.messageService.add({ severity: 'warn', summary: 'Seguimiento incompleto', detail: `La campaña fue aceptada, pero no se pudo guardar el seguimiento de ${fallidos} contacto(s). Campaña: ${campaignId}.`, sticky: true });
+      }
+    });
   }
 
   obtenerListaExportar() {

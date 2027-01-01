@@ -717,7 +717,7 @@ export class LandComponent implements OnInit {
         });
       }
 
-      this.restService.postREST(this.const.urlEnviarEmailContactoCliente, this.mailDTO)
+      this.restService.postIdempotentREST(this.const.urlEnviarEmailContactoCliente, this.mailDTO)
         .subscribe(resp => {
           let respuesta: ResponseEMailDTOModel = JSON.parse(JSON.stringify(resp));
           if (respuesta !== null) {

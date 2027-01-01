@@ -18,7 +18,7 @@
 (function () {
   isWindows = navigator.platform.indexOf('Win') > -1 ? true : false;
 
-  if (isWindows) {
+  if (isWindows && typeof $.fn.perfectScrollbar === 'function') {
     // if we are on windows OS we activate the perfectScrollbar function
     $('.sidebar .sidebar-wrapper, .main-panel, .main').perfectScrollbar();
 
@@ -88,8 +88,9 @@ $(document).ready(function () {
 $(document).on('click', '.navbar-toggler', function () {
   $toggle = $(this);
 
-  if (mobile_menu_visible == 1) {
+  if ($('html').hasClass('nav-open')) {
     $('html').removeClass('nav-open');
+    $toggle.attr('aria-expanded', 'false');
 
     $('.close-layer').remove();
     setTimeout(function () {
@@ -117,6 +118,7 @@ $(document).on('click', '.navbar-toggler', function () {
 
     $layer.click(function () {
       $('html').removeClass('nav-open');
+      $toggle.attr('aria-expanded', 'false');
       mobile_menu_visible = 0;
 
       $layer.removeClass('visible');
@@ -129,6 +131,7 @@ $(document).on('click', '.navbar-toggler', function () {
     });
 
     $('html').addClass('nav-open');
+    $toggle.attr('aria-expanded', 'true');
     mobile_menu_visible = 1;
 
   }

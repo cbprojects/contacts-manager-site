@@ -48,8 +48,8 @@ export class ObjectModelInitializer {
       urlRestaurarClave: `${HOST}/central/contactos/restaurarClave`,
       urlModificarClaveUsuario: `${HOST}/central/contactos/modificarClaveUsuario`,
       // Email
-      urlEnviarEmailContacto: `${HOST}/central/contactos/email/enviarEmailContacto`,
-      urlEnviarEmailContactoCliente: `${HOST}/central/contactos/email/emailContactoCliente`,
+      urlEnviarEmailContacto: `${HOST}/central/contactos/email/v2/enviarEmailContacto`,
+      urlEnviarEmailContactoCliente: `${HOST}/central/contactos/email/v2/emailContactoCliente`,
       urlEnviarEmailFactura: `${HOST}/central/contactos/email/enviarEmailFactura`,
       // Reportes
       urlGenerarReporteFactura: `${HOST}/central/contactos/reportes/generarReporteFactura`,
