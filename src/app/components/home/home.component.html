@@ -17,6 +17,9 @@
 		<!-- CONTENT -->
 		<div class="content">
 			<div class="container-fluid">
+				<div class="dashboard-intro">
+					<div><span class="dashboard-eyebrow">CONTACTS MANAGER</span><h1>{{msg.lbl_menu_inicio}}</h1><p>{{msg.lbl_resumen}}</p></div>
+				</div>
 				<!-- Contadores -->
 				<div class="row">
 					<div class="col-lg-4 col-md-4 col-sm-6">
@@ -147,7 +150,7 @@
 				<!-- Empresas -->
 				<div class="row"
 					*ngIf="sesionService.objServiceSesion.esLogueado && listaEmpresas.length > 0; else sinResultados">
-					<div *ngFor="let empresa of listaEmpresas; index as i;" class="col-md-6">
+					<div *ngFor="let empresa of listaEmpresas; index as i;" class="col-sm-6 col-lg-4 empresa-card-column">
 						<div class="card card-chart">
 							<div [style]="getSombra(empresa.color)"
 								class="card-header card-header-danger cursorPointer">
@@ -159,7 +162,7 @@
 							</div>
 							<div class="card-body">
 								<h4 class="card-title">{{empresa.nombre}}</h4>
-								<p class="card-category">{{empresa.descripcion}}</p>
+								<p class="card-category empresa-description" tabindex="0" [attr.aria-label]="'Descripción de ' + empresa.nombre">{{empresa.descripcion}}</p>
 								<button *ngIf="contactoEnSesionTB !== undefined && contactoEnSesionTB !== null"
 									type="submit" (click)="mostrarDialogFactura(empresa)"
 									class="btn btn-danger">{{msg.lbl_home_opciones}}</button>

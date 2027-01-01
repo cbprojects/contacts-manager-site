@@ -207,6 +207,7 @@
 
 .breadcrumb {
   margin-bottom: 0.75rem;
+  background-color: transparent;
 }
 
 .navbar .collapse .navbar-nav .nav-item .nav-link {
@@ -653,7 +654,7 @@ p-checkbox {
   width: auto !important;
 }
 
-.card-chart{
+.card-chart {
   min-height: 28rem;
 }
 
@@ -661,3 +662,245 @@ p-checkbox {
   max-height: 200px;
   overflow: auto;
 }
+
+/* Visual refinements shared by the existing screens and PrimeNG overlays. */
+:root {
+  --cm-ink: #263644;
+  --cm-muted: #687985;
+  --cm-accent: #0e9fb2;
+  --cm-border: #e3ebee;
+  --cm-shadow: 0 12px 32px rgba(26, 53, 63, .09), 0 2px 8px rgba(26, 53, 63, .04);
+}
+
+body,
+.p-component {
+  font-family: 'Roboto', Arial, sans-serif;
+  color: var(--cm-ink);
+  font-size: 14px;
+}
+
+.main-panel {
+  background: #f3f7f8;
+}
+
+.main-panel>.content {
+  padding-top: 22px;
+}
+
+.card,
+.p-card {
+  border: 1px solid var(--cm-border);
+  border-radius: 12px;
+  box-shadow: var(--cm-shadow);
+}
+
+.card .card-body {
+  padding: 1.35rem 1.25rem !important;
+}
+
+.card .card-header,
+.card .header-color-custom {
+  border-radius: 9px;
+}
+
+.card .card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -.015em;
+}
+
+.card .card-category {
+  font-size: .8rem;
+}
+
+.sidebar .logo {
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.sidebar .nav li .nav-link {
+  border-radius: 8px;
+  transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.sidebar .nav li .nav-link:hover {
+  transform: translateX(3px);
+}
+
+.navbar {
+  box-shadow: 0 4px 18px rgba(26, 53, 63, .06);
+}
+
+.btn,
+.p-button {
+  border-radius: 7px;
+  font-weight: 500;
+  letter-spacing: .015em;
+  transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.btn {
+  padding: 9px 16px;
+}
+
+.btn:hover,
+.p-button:hover {
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible,
+.p-button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(14, 159, 178, .45);
+  outline-offset: 2px;
+}
+
+.form-control,
+.p-inputtext,
+.nice-select {
+  font-size: .875rem;
+}
+
+.form-control:focus,
+.p-inputtext:enabled:focus {
+  box-shadow: 0 2px 0 var(--cm-accent);
+}
+
+.table thead tr th,
+.table thead th,
+.p-datatable .p-datatable-thead>tr>th {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .035em;
+  color: #526975;
+  border-bottom: 1px solid #dce7ea;
+}
+
+.table>tbody>tr,
+.p-datatable .p-datatable-tbody>tr {
+  transition: background-color .18s ease;
+}
+
+.table>tbody>tr:hover,
+.p-datatable.p-datatable-sm .p-datatable-tbody>tr:hover {
+  background: #edf8fa;
+  font-weight: inherit;
+}
+
+.p-datatable .p-datatable-header {
+  background: transparent;
+  border: 0;
+  padding: .5rem 0 .75rem;
+}
+
+.p-datatable .p-datatable-header .p-d-flex {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.p-paginator {
+  border: 0;
+  background: transparent;
+  color: var(--cm-muted);
+}
+
+.p-dialog,
+.p-confirm-popup,
+.dropdown-menu {
+  border: 1px solid var(--cm-border);
+  border-radius: 12px;
+  box-shadow: 0 18px 50px rgba(19, 41, 50, .2);
+  overflow: hidden;
+}
+
+.p-dialog .p-dialog-header {
+  border-radius: 11px 11px 0 0;
+  padding: 1rem 1.25rem;
+}
+
+.p-dialog .p-dialog-content {
+  padding: 1.25rem;
+}
+
+.p-dialog .p-dialog-footer {
+  border-radius: 0 0 11px 11px;
+}
+
+.p-toast {
+  width: min(24rem, calc(100% - 2rem)) !important;
+}
+
+.p-toast .p-toast-message,
+.p-message {
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(20, 48, 58, .14);
+}
+
+.p-message .p-message-wrapper {
+  padding: .7rem .85rem;
+}
+
+.sinResultados {
+  border-radius: 10px;
+  color: var(--cm-muted);
+  font-size: .9rem;
+  font-weight: 500;
+  padding: 1.25rem;
+}
+
+.top {
+  border-radius: 12px;
+  box-shadow: var(--cm-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sidebar .nav li .nav-link,
+  .btn,
+  .p-button,
+  .table>tbody>tr,
+  .p-datatable .p-datatable-tbody>tr {
+    transition: none;
+  }
+
+  .sidebar .nav li .nav-link:hover,
+  .btn:hover,
+  .p-button:hover {
+    transform: none;
+  }
+}
+/* Refinamientos de densidad y superficies para las pantallas existentes. */
+.card-stats .card-header .card-icon {
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(23, 55, 64, .16);
+}
+.card .card-footer { border-top: 1px solid #edf2f3; }
+.breadcrumb { font-size: .8rem; }
+.breadcrumb-item a { color: #168fa0; }
+.p-datatable .p-datatable-tbody > tr > td { border-color: #edf2f3; }
+.p-datatable .p-column-filter .p-inputtext {
+  height: 30px !important;
+  border: 1px solid #dce7ea;
+  border-radius: 6px;
+  background: #fff;
+}
+.p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+  border-radius: 6px;
+  background: #e1f4f6;
+  color: #087e8d;
+}
+.p-dialog { max-width: calc(100vw - 2rem); }
+.p-toast .p-toast-message { animation: cm-notice-in .22s ease-out both; }
+.p-toast .p-toast-message-content { padding: .85rem 1rem; }
+.dropdown-menu .dropdown-item { border-radius: 6px; transition: background-color .18s ease; }
+@keyframes cm-notice-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-toast .p-toast-message { animation: none; }
+  .dropdown-menu .dropdown-item { transition: none; }
+}
+
+@import './assets/scss/coffeetech-design';

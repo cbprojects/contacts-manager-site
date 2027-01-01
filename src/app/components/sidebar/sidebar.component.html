@@ -3,7 +3,7 @@
 <div class="sidebar" data-color="azure" data-background-color="black" data-image="../assets/images/sidebar-1.jpg">
     <div class="logo">
         <a href="https://www.contact-manager.cbaeneprojects.com" class="simple-text logo-normal">
-            <img src="assets/images/logo.png" width="40px">
+            <img src="assets/images/logo.png" width="40px" alt="">
             Contacts Manager
         </a>
     </div>
@@ -47,31 +47,31 @@
         </ul>
         <ul id="menu" class="nav">
             <li class="nav-item">
-                <a class="nav-link" (click)="util.toggleMenu()" routerLink="/home">
+                <a class="nav-link" (click)="util.toggleMenu()" routerLink="/home" routerLinkActive="ct-nav-active">
                     <i class="material-icons">dashboard</i>
                     <p>{{msg.lbl_menu_inicio}}</p>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" (click)="util.toggleMenu()" routerLink="/q-contacto">
+                <a class="nav-link" (click)="util.toggleMenu()" routerLink="/q-contacto" routerLinkActive="ct-nav-active">
                     <i class="material-icons">person</i>
                     <p>{{msg.lbl_menu_contactos}}</p>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" (click)="util.toggleMenu()" routerLink="/q-seguimiento">
+                <a class="nav-link" (click)="util.toggleMenu()" routerLink="/q-seguimiento" routerLinkActive="ct-nav-active">
                     <i class="material-icons">history</i>
                     <p>{{msg.lbl_menu_seguimiento}}</p>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" (click)="util.toggleMenu()" routerLink="/q-empresa">
+                <a class="nav-link" (click)="util.toggleMenu()" routerLink="/q-empresa" routerLinkActive="ct-nav-active">
                     <i class="material-icons">store</i>
                     <p>{{msg.lbl_menu_empresas}}</p>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" (click)="util.toggleMenu()" routerLink="/q-tarea">
+                <a class="nav-link" (click)="util.toggleMenu()" routerLink="/q-tarea" routerLinkActive="ct-nav-active">
                     <i class="material-icons">add_task</i>
                     <p>{{msg.lbl_menu_tareas}}</p>
                 </a>
